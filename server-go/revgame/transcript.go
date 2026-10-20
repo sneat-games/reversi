@@ -1,9 +1,9 @@
 package revgame
 
 import (
-	"github.com/pkg/errors"
-		"bytes"
+	"bytes"
 	"fmt"
+	"github.com/pkg/errors"
 )
 
 type Transcript []byte
@@ -14,7 +14,7 @@ func (t Transcript) Equal(t2 Transcript) bool {
 
 var ErrNotValidTranscript = errors.New("not valid transcript")
 
-func EmptyTranscript() Transcript{
+func EmptyTranscript() Transcript {
 	return Transcript([]byte{})
 }
 
@@ -39,14 +39,14 @@ func NewTranscriptFromHumanReadable(s string) (transcript Transcript) {
 	if len(s) == 0 {
 		return
 	}
-	count := len(s)/2
+	count := len(s) / 2
 	if count*2 != len(s) {
 		panic("len of transcript is not event")
 	}
 
 	transcript = make(Transcript, count)
-	for i := 0; i<count; i++ {
-		cell := CellAddress(s[i*2:i*2+2])
+	for i := 0; i < count; i++ {
+		cell := CellAddress(s[i*2 : i*2+2])
 		transcript[i] = byte(Address{X: int8(cell.X()), Y: int8(cell.Y())}.ToMove())
 	}
 	return
@@ -65,7 +65,7 @@ func (t Transcript) String() string {
 	for i, v := range t {
 		a := Move(v).Address()
 		ca := NewCellAddress(int(a.X), int(a.Y))
-		j := i*2
+		j := i * 2
 		s[j] = ca[0]
 		s[j+1] = ca[1]
 	}

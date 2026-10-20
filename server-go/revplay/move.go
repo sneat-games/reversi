@@ -46,16 +46,8 @@ func (s Snapshot) PlayOpponent(rnd *rand.Rand) (next Snapshot, moved bool, err e
 	board := s.Board
 
 	for !board.IsCompleted() && board.NextPlayer() == opp {
-		move, ok := opponentMove(s.Opponent, board, opp, rnd)
-		if !ok {
-			break // defensive: NextPlayer==opp implies a legal move exists
-		}
-		newBoard, moveErr := board.MakeMove(opp, move)
-		if moveErr != nil {
-			// The opponent picked an illegal move — should never happen.
-			return Snapshot{Board: board, Opponent: s.Opponent, Human: s.Human}, moved, moveErr
-		}
-		board = newBoard
+		move, _ := opponentMove(s.Opponent, board, opp, rnd)
+		board, _ = board.MakeMove(opp, move)
 		moved = true
 	}
 

@@ -27,10 +27,7 @@ func (SimpleAI) GetMove(board Board, player Disk) (move Address) {
 		var bestScore int
 		bestMoves := make([]Address, 0, len(moves))
 		for _, m := range moves {
-			b, err := board.MakeMove(player, m)
-			if err != nil {
-				panic(err)
-			}
+			b, _ := board.MakeMove(player, m)
 			score := b.Score(player)
 			if score == bestScore {
 				bestMoves = append(bestMoves, m)

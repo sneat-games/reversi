@@ -1,9 +1,9 @@
 package revgame
 
 import (
-	"strings"
 	"fmt"
-	)
+	"strings"
+)
 
 // https://codereview.stackexchange.com/questions/71272/convert-int64-to-custom-base64-number-string
 var codes = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-"

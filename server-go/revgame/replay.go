@@ -1,12 +1,12 @@
 package revgame
 
 import (
-	"fmt"
 	"bytes"
+	"fmt"
 	"github.com/pkg/errors"
 )
 
-func Replay(board Board, transcript Transcript, backSteps int) (Board) {
+func Replay(board Board, transcript Transcript, backSteps int) Board {
 	var err error
 	player := board.NextPlayer()
 	for len(transcript) > backSteps {
@@ -69,4 +69,3 @@ func VerifyBoardTranscript(b Board, t Transcript) error {
 	}
 	return nil
 }
-

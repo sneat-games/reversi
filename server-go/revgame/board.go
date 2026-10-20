@@ -1,13 +1,13 @@
 package revgame
 
 import (
-	"math/bits"
 	"bytes"
-	"strings"
+	"encoding/base64"
+	"encoding/binary"
 	"fmt"
 	"github.com/pkg/errors"
-	"encoding/binary"
-	"encoding/base64"
+	"math/bits"
+	"strings"
 )
 
 type Disk rune
@@ -20,8 +20,8 @@ var (
 )
 
 const (
-	BoardSize = 8
-	BoardCellsCount = BoardSize*BoardSize
+	BoardSize       = 8
+	BoardCellsCount = BoardSize * BoardSize
 )
 
 func OtherPlayer(player Disk) Disk {
@@ -97,19 +97,12 @@ func (b Board) flip(a Address) (board Board) {
 	whiteIsPlaced := b.Whites.isPlaced(a)
 	blackIsPlaced := b.Blacks.isPlaced(a)
 
-	if whiteIsPlaced && blackIsPlaced {
-		panic("whiteIsPlaced && blackIsPlaced")
-	}
-
 	doFlip := func(adding, removing Disks) (Disks, Disks) {
-		var err error
-		removing = removing.remove(a);
-		if adding, err = adding.add(a); err != nil {
-			panic(err)
-		}
+		removing = removing.remove(a)
+		adding = adding.mustAdd(a)
 		return adding, removing
 	}
-	switch true {
+	switch {
 	case whiteIsPlaced:
 		board.Blacks, board.Whites = doFlip(b.Blacks, b.Whites)
 	case blackIsPlaced:
@@ -138,7 +131,7 @@ func (b Board) NextPlayer() Disk {
 			return Black
 		}
 		return Completed
-	case Empty:
+	default: // Empty
 		turns := b.Turns()
 		if turns < 10 { // TODO: what is max?
 			switch turns % 2 {
@@ -149,8 +142,6 @@ func (b Board) NextPlayer() Disk {
 			}
 		}
 		panic(fmt.Sprintf("can't detect last player as there are more then %v turns", turns))
-	default:
-		panic(fmt.Sprintf("unexpected b.Last: [%v]", b.Last))
 	}
 }
 
@@ -193,7 +184,6 @@ func (b Board) DrawBoardAsText(possibleMove string) string {
 func (b Board) DrawBoardAsEmoji(black, white, possibleMove string) string {
 	return b.DrawBoard("⚫️", "⚪️", ".", "", "\n")
 }
-
 
 func (b Board) DrawBoard(black, white, possibleMove string, colSeparator, rowSeparator string) string {
 	s := new(bytes.Buffer)
@@ -284,10 +274,7 @@ func (b Board) undoMove(disk Address, removing, adding Disks) (Disks, Disks) {
 				break
 			}
 			removing = removing.remove(a)
-			var err error
-			if adding, err = adding.add(a); err != nil {
-				panic(err)
-			}
+			adding = adding.mustAdd(a)
 		}
 	}
 	return removing, adding
@@ -307,15 +294,9 @@ func (b Board) MakeMove(player Disk, a Address) (board Board, err error) {
 
 	switch player {
 	case Black:
-		board.Blacks, err = board.Blacks.add(a)
+		board.Blacks = board.Blacks.mustAdd(a)
 	case White:
-		board.Whites, err = board.Whites.add(a)
-	default:
-		err = fmt.Errorf("unknown player: %v", player)
-		return
-	}
-	if err != nil {
-		return
+		board.Whites = board.Whites.mustAdd(a)
 	}
 	for _, diskToFlip := range disksToFlip {
 		board = board.flip(diskToFlip)
@@ -358,8 +339,8 @@ func (b Board) getDisksToFlip(start Address, player Disk) (disksToFlip []Address
 
 	for _, direction := range directions {
 		a := start
-		a.X += direction.x // first step in the direction
-		a.Y += direction.y // first step in the direction
+		a.X += direction.x                              // first step in the direction
+		a.Y += direction.y                              // first step in the direction
 		if isOnBoard(a) && board.disk(a) == otherDisk { // There is a piece belonging to the other player next to our piece.
 			a.X += direction.x
 			a.Y += direction.y
