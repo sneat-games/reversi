@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
 # Feature: Telegram Reversi bot (vs AI, state in callback data)
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/telegram-reversi-bot?op=request-change) |
 **Status:** Draft
 **Source Ideas:** reversi-as-a-sneat-bot-game
 
@@ -19,7 +19,7 @@ and AI come from this repo's existing `revgame` engine — the bot layer holds n
 game logic. v1 is single-player vs the chosen opponent; the play surface is
 designed to be reused by any Sneat bot (first consumer: SneatBot's `/games`).
 
-This document follows the [SpecScore feature specification](https://specscore.md/feature-specification).
+This document follows the [SpecScore feature specification](https://specscore.org/feature-specification).
 
 ## Problem
 
@@ -292,4 +292,4 @@ re-rendered.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

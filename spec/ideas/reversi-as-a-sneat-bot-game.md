@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -94,3 +94,6 @@ and start a new one — with **no game state stored anywhere but the message its
 ## Open Questions
 
 None at this time.
+
+---
+*This document follows the https://specscore.org/idea-specification*

@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: Web game rules (Classic + Bidding)
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-games/reversi/spec/features/web-game-rules?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -55,4 +55,4 @@ Two ACs above (`#ac:bidding-one-sided-free-move`, `#ac:bidding-transfer-conserva
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
